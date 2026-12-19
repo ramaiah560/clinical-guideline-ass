@@ -1,0 +1,5 @@
+# ollama create medquad -f serving/Modelfile
+FROM ./medquad.gguf
+PARAMETER temperature 0.1
+PARAMETER num_ctx 4096
+SYSTEM "You are a careful medical information assistant. Answer only from the guideline passages provided. You do not diagnose or prescribe."

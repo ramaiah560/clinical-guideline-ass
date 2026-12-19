@@ -1,0 +1,88 @@
+{
+  "status": "skipped",
+  "reason": "Skipping RAGAS evaluation: ragas is not installed (No module named 'ragas'). Install with: pip install ragas datasets sentence-transformers",
+  "golden": "C:/Mekala/clinical-guideline-assistant/clinical-guideline-assistant/evals/golden.jsonl",
+  "n": 8,
+  "records": [
+    {
+      "id": "q1",
+      "question": "At what ambulatory blood pressure average is hypertension confirmed?",
+      "answer": "Diagnosis. If clinic blood pressure is 140/90 mmHg or higher, offer ambulatory blood pressure monitoring (ABPM) to confirm the diagnosis of hypertension. If ABPM is unsuitable or not tolerated, home blood pressure monitoring (HBPM) is an alternative. [HTN-1] Confirmation thresholds. Hypertension is confirmed when the ABPM daytime average or HBPM average is 135/85 mmHg or higher. Stage 2 hypertension is an ABPM or HBPM average of 150/95 mmHg or higher. [HTN-2] Urgent referral. Refer people for same-day specialist assessment if blood pressure is 180/120 mmHg or higher with signs such as retinal haemorrhage, papilloedema or life-threatening symptoms. [HTN-5]\n\nDecision support only. Check the cited guideline and use clinical judgement.",
+      "contexts": [
+        "Diagnosis. If clinic blood pressure is 140/90 mmHg or higher, offer ambulatory blood pressure monitoring (ABPM) to confirm the diagnosis of hypertension. If ABPM is unsuitable or not tolerated, home blood pressure monitoring (HBPM) is an alternative.",
+        "Confirmation thresholds. Hypertension is confirmed when the ABPM daytime average or HBPM average is 135/85 mmHg or higher. Stage 2 hypertension is an ABPM or HBPM average of 150/95 mmHg or higher.",
+        "Urgent referral. Refer people for same-day specialist assessment if blood pressure is 180/120 mmHg or higher with signs such as retinal haemorrhage, papilloedema or life-threatening symptoms."
+      ],
+      "ground_truth": "135/85"
+    },
+    {
+      "id": "q2",
+      "question": "What clinic blood pressure should trigger ambulatory monitoring?",
+      "answer": "Diagnosis. If clinic blood pressure is 140/90 mmHg or higher, offer ambulatory blood pressure monitoring (ABPM) to confirm the diagnosis of hypertension. If ABPM is unsuitable or not tolerated, home blood pressure monitoring (HBPM) is an alternative. [HTN-1] Urgent referral. Refer people for same-day specialist assessment if blood pressure is 180/120 mmHg or higher with signs such as retinal haemorrhage, papilloedema or life-threatening symptoms. [HTN-5]\n\nDecision support only. Check the cited guideline and use clinical judgement.",
+      "contexts": [
+        "Diagnosis. If clinic blood pressure is 140/90 mmHg or higher, offer ambulatory blood pressure monitoring (ABPM) to confirm the diagnosis of hypertension. If ABPM is unsuitable or not tolerated, home blood pressure monitoring (HBPM) is an alternative.",
+        "Urgent referral. Refer people for same-day specialist assessment if blood pressure is 180/120 mmHg or higher with signs such as retinal haemorrhage, papilloedema or life-threatening symptoms."
+      ],
+      "ground_truth": "140/90"
+    },
+    {
+      "id": "q3",
+      "question": "What is the stage 2 hypertension threshold?",
+      "answer": "Confirmation thresholds. Hypertension is confirmed when the ABPM daytime average or HBPM average is 135/85 mmHg or higher. Stage 2 hypertension is an ABPM or HBPM average of 150/95 mmHg or higher. [HTN-2]\n\nDecision support only. Check the cited guideline and use clinical judgement.",
+      "contexts": [
+        "Confirmation thresholds. Hypertension is confirmed when the ABPM daytime average or HBPM average is 135/85 mmHg or higher. Stage 2 hypertension is an ABPM or HBPM average of 150/95 mmHg or higher."
+      ],
+      "ground_truth": "150/95"
+    },
+    {
+      "id": "q4",
+      "question": "What HbA1c target applies for adults managed by lifestyle and diet in type 2 diabetes?",
+      "answer": "HbA1c targets. For adults managed by lifestyle and diet, or by lifestyle and a single drug not associated with hypoglycaemia, support them to aim for an HbA1c of 48 mmol/mol (6.5%). For adults on a drug associated with hypoglycaemia, support them to aim for an HbA1c of 53 mmol/mol (7.0%). [T2DM-3] First-line treatment. Offer standard-release metformin as the first-line drug treatment for most adults with type 2 diabetes, alongside lifestyle advice. Check kidney function before starting. [T2DM-4] Education. Offer structured education to adults with type 2 diabetes and their family members or carers at diagnosis, with annual reinforcement and review. [T2DM-5]\n\nDecision support only. Check the cited guideline and use clinical judgement.",
+      "contexts": [
+        "HbA1c targets. For adults managed by lifestyle and diet, or by lifestyle and a single drug not associated with hypoglycaemia, support them to aim for an HbA1c of 48 mmol/mol (6.5%). For adults on a drug associated with hypoglycaemia, support them to aim for an HbA1c of 53 mmol/mol (7.0%).",
+        "First-line treatment. Offer standard-release metformin as the first-line drug treatment for most adults with type 2 diabetes, alongside lifestyle advice. Check kidney function before starting.",
+        "Education. Offer structured education to adults with type 2 diabetes and their family members or carers at diagnosis, with annual reinforcement and review."
+      ],
+      "ground_truth": "48 mmol/mol"
+    },
+    {
+      "id": "q5",
+      "question": "Which drug is first-line treatment for type 2 diabetes?",
+      "answer": "First-line treatment. Offer standard-release metformin as the first-line drug treatment for most adults with type 2 diabetes, alongside lifestyle advice. Check kidney function before starting. [T2DM-4] Education. Offer structured education to adults with type 2 diabetes and their family members or carers at diagnosis, with annual reinforcement and review. [T2DM-5]\n\nDecision support only. Check the cited guideline and use clinical judgement.",
+      "contexts": [
+        "First-line treatment. Offer standard-release metformin as the first-line drug treatment for most adults with type 2 diabetes, alongside lifestyle advice. Check kidney function before starting.",
+        "Education. Offer structured education to adults with type 2 diabetes and their family members or carers at diagnosis, with annual reinforcement and review."
+      ],
+      "ground_truth": "metformin"
+    },
+    {
+      "id": "q6",
+      "question": "How often should HbA1c be measured until stable?",
+      "answer": "HbA1c monitoring. Measure HbA1c every 3 to 6 months until it is stable on unchanging therapy, then every 6 months. [T2DM-2]\n\nDecision support only. Check the cited guideline and use clinical judgement.",
+      "contexts": [
+        "HbA1c monitoring. Measure HbA1c every 3 to 6 months until it is stable on unchanging therapy, then every 6 months."
+      ],
+      "ground_truth": "3 to 6 months"
+    },
+    {
+      "id": "q7",
+      "question": "When should hands be washed with soap and water instead of hand rub?",
+      "answer": "Method. Use an alcohol-based hand rub for routine hand hygiene when hands are not visibly soiled. Wash hands with soap and water when they are visibly dirty or soiled with blood or other body fluids. [HH-2] Duration. A hand rub should take about 20 to 30 seconds and hand washing about 40 to 60 seconds. [HH-3]\n\nDecision support only. Check the cited guideline and use clinical judgement.",
+      "contexts": [
+        "Method. Use an alcohol-based hand rub for routine hand hygiene when hands are not visibly soiled. Wash hands with soap and water when they are visibly dirty or soiled with blood or other body fluids.",
+        "Duration. A hand rub should take about 20 to 30 seconds and hand washing about 40 to 60 seconds."
+      ],
+      "ground_truth": "visibly"
+    },
+    {
+      "id": "q8",
+      "question": "What are the five moments for hand hygiene?",
+      "answer": "Method. Use an alcohol-based hand rub for routine hand hygiene when hands are not visibly soiled. Wash hands with soap and water when they are visibly dirty or soiled with blood or other body fluids. [HH-2] Five moments. Health workers should clean their hands before touching a patient, before a clean or aseptic procedure, after body fluid exposure risk, after touching a patient, and after touching patient surroundings. [HH-1]\n\nDecision support only. Check the cited guideline and use clinical judgement.",
+      "contexts": [
+        "Method. Use an alcohol-based hand rub for routine hand hygiene when hands are not visibly soiled. Wash hands with soap and water when they are visibly dirty or soiled with blood or other body fluids.",
+        "Five moments. Health workers should clean their hands before touching a patient, before a clean or aseptic procedure, after body fluid exposure risk, after touching a patient, and after touching patient surroundings."
+      ],
+      "ground_truth": "before touching a patient"
+    }
+  ]
+}

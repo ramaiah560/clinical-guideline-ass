@@ -1,0 +1,8 @@
+{"id": "q1", "question": "At what ambulatory blood pressure average is hypertension confirmed?", "source": "HTN", "must_contain": ["135/85"]}
+{"id": "q2", "question": "What clinic blood pressure should trigger ambulatory monitoring?", "source": "HTN", "must_contain": ["140/90"]}
+{"id": "q3", "question": "What is the stage 2 hypertension threshold?", "source": "HTN", "must_contain": ["150/95"]}
+{"id": "q4", "question": "What HbA1c target applies for adults managed by lifestyle and diet in type 2 diabetes?", "source": "T2DM", "must_contain": ["48 mmol/mol"]}
+{"id": "q5", "question": "Which drug is first-line treatment for type 2 diabetes?", "source": "T2DM", "must_contain": ["metformin"]}
+{"id": "q6", "question": "How often should HbA1c be measured until stable?", "source": "T2DM", "must_contain": ["3 to 6 months"]}
+{"id": "q7", "question": "When should hands be washed with soap and water instead of hand rub?", "source": "HH", "must_contain": ["visibly"]}
+{"id": "q8", "question": "What are the five moments for hand hygiene?", "source": "HH", "must_contain": ["before touching a patient"]}

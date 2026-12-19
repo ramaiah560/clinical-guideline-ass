@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+.pytest_cache/
+*.egg-info/
+data/cricket.db
+data/sample/
+benchmark/report.md
+outputs/
+data/medquad/
+finetune/gpu_report.json

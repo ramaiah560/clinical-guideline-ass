@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clinical Guideline Assistant</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 5v14M5 12h14"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">Clinical Guideline Assistant</div>
+        <div class="brand-sub">Self-RAG · Private Decision Support</div>
+      </div>
+    </div>
+
+    <div class="topbar-meta">
+      <span id="status-llm" class="pill pill-neutral">Checking…</span>
+      <span id="status-phi" class="pill pill-neutral">PHI: —</span>
+      <span id="status-docs" class="pill pill-neutral">Docs: —</span>
+      <a class="docs-link" href="/docs" target="_blank" rel="noopener noreferrer">API Docs ↗</a>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <section class="card">
+        <div class="card-head">
+          <h2>Session &amp; RBAC</h2>
+          <span id="auth-badge" class="pill pill-warn">Signed out</span>
+        </div>
+        <form id="login-form" class="login-form">
+          <label class="field">
+            <span>Username</span>
+            <input id="login-user" type="text" value="dr1" autocomplete="username" required>
+          </label>
+          <label class="field">
+            <span>Role</span>
+            <select id="login-role">
+              <option value="clinician" selected>clinician (allowed)</option>
+              <option value="viewer">viewer (test 403 RBAC)</option>
+            </select>
+          </label>
+          <div class="btn-row">
+            <button id="btn-login" type="submit" class="btn btn-primary">Sign in (Demo JWT)</button>
+            <button id="btn-logout" type="button" class="btn btn-ghost hidden">Sign out</button>
+          </div>
+        </form>
+        <div id="token-info" class="token-info hidden"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>Quick Test Cases</h2>
+          <span class="hint">Click to run</span>
+        </div>
+        <div id="sample-list" class="sample-list"></div>
+      </section>
+
+      <section class="card guidelines-card">
+        <div class="card-head">
+          <h2>Loaded Guidelines</h2>
+          <span id="guideline-source" class="hint">—</span>
+        </div>
+        <div id="guideline-list" class="guideline-list">
+          <div class="empty-muted">Sign in as a clinician to browse indexed sections and inspect cited passages.</div>
+        </div>
+      </section>
+    </aside>
+
+    <main class="main">
+      <div class="notice-bar">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/>
+        </svg>
+        <span><strong>Decision support only.</strong> Do not enter real patient identifiers. This assistant does not diagnose specific patients or recommend individual doses.</span>
+      </div>
+
+      <section id="chat-stream" class="chat-stream" aria-live="polite">
+        <div id="welcome-panel" class="welcome">
+          <div class="welcome-title">Ask a clinical guideline question</div>
+          <p class="welcome-desc">
+            Every query passes through PHI redaction, scope guardrails, hybrid BM25/dense retrieval, relevance grading, sentence-level context compression, citation generation, and groundedness critique.
+          </p>
+          <div id="welcome-grid" class="welcome-grid"></div>
+        </div>
+      </section>
+
+      <footer class="composer-wrap">
+        <form id="ask-form" class="composer">
+          <textarea
+            id="question-input"
+            rows="2"
+            maxlength="4000"
+            placeholder="Ask about hypertension, type 2 diabetes, or hand hygiene… (Enter to send, Shift+Enter for newline)"
+          ></textarea>
+          <div class="composer-actions">
+            <div class="composer-left">
+              <span id="char-count" class="hint">0 / 4000</span>
+              <button id="btn-clear" type="button" class="btn-link">Clear thread</button>
+            </div>
+            <div class="composer-right">
+              <span id="ask-error" class="inline-error"></span>
+              <button id="btn-ask" type="submit" class="btn btn-primary">
+                <span class="btn-label">Ask Assistant</span>
+              </button>
+            </div>
+          </div>
+        </form>
+      </footer>
+    </main>
+  </div>
+
+  <div id="citation-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div id="modal-backdrop" class="modal-backdrop"></div>
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div>
+          <span id="modal-id" class="cite-chip"></span>
+          <h3 id="modal-title">Passage</h3>
+        </div>
+        <button id="modal-close" type="button" class="btn btn-ghost btn-sm" aria-label="Close">Close</button>
+      </div>
+      <div id="modal-meta" class="modal-meta"></div>
+      <p id="modal-body" class="modal-body"></p>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
